@@ -1,0 +1,80 @@
+
+{% extends 'base.html' %}
+
+{% block title %}All Posts{% endblock %}
+
+{% block content %}
+
+<h1>Latest Posts</h1>
+
+<form class="filter-bar" method="get">
+
+    <input
+        type="text"
+        name="query"
+        value="{{ query }}"
+        placeholder="Search posts..."
+    >
+
+    <select name="category_id">
+        <option value="">All Categories</option>
+
+        {% for c in categories %}
+            <option
+                value="{{ c.id }}"
+                {% if selected_category == c.id|stringformat:"s" %}selected{% endif %}
+            >
+                {{ c.category_name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <select name="status">
+        <option value="">Any Status</option>
+
+        {% for value, label in status_choices %}
+            <option
+                value="{{ value }}"
+                {% if selected_status == value %}selected{% endif %}
+            >
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Filter</button>
+
+</form>
+
+<div class="layout">
+
+    <div class="main-col">
+
+        {% for post in post_summary_list %}
+
+            <div class="card">
+
+                <h2>{{ post.title }}</h2>
+
+                <p>
+                    {{ post.content|truncatewords:30 }}
+                    <a class="read-more" href="">
+                        Read More
+                    </a>
+                </p>
+
+            </div>
+
+        {% empty %}
+
+            <div class="card">
+                <p>Nothing matched your search.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
