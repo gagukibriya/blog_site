@@ -58,7 +58,7 @@
 
                 <p>
                     {{ post.content|truncatewords:30 }}
-                    <a class="read-more" href="">
+                    <a class="read-more" href="{% url 'post_detail' post.id %}">
                         Read More
                     </a>
                 </p>

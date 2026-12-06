@@ -1,6 +1,8 @@
-from django.shortcuts import render
+from django.shortcuts import render , redirect
 from blog.models import Post,Category
 from django.db.models import Q
+from blog.forms import PostCreationForm
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 
@@ -78,8 +80,38 @@ def post_detail_view(request,pk):
         )
 
 
+@login_required
+def post_create_view(request):
+    try:
+        form = PostCreationForm()
+        if request.method == 'POST':
+            form = PostCreationForm(request.POST)
+            category_id = request.POST.get('category')
+            category = Category.objects.get(id=category_id)
 
-def post_create(request):
-    pass
+            if form.is_valid():
+                post = Post(
+                    title=request.POST.get('title'),
+                    content=request.POST.get('content'),
+                    category = category,
+                    author = request.user
+                )
+                post.save()
+                return redirect('post_list')
+
+        return render(
+            request=request,
+            template_name='post_creation.html',
+            context={'form':form}
+        )
+
+
+    except Exception as e:
+        return render(
+            request=request,
+            template_name='error.html',
+            context={'error':e}
+        )
+
 
 
