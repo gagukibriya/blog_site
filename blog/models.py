@@ -64,5 +64,8 @@ class Comment(TimeStampMixin):
         related_name='replies'
     )
 
+    def __str__(self):
+        return f"Reply- {self.body[:10]}" if self.parent else f"parent- {self.body[:10]}"
+
 
 
