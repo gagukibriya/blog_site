@@ -24,6 +24,9 @@
     </div>
 
 </div>
+<br>
+<br>
+
 
 <!-- <div class="comments">
 
@@ -60,5 +63,18 @@
     {% endfor %}
 
 </div> -->
+<br>
+<br>
+{% for comment in parent_comments %}
+
+    {% include 'comment.html' with variable=comment %}
+
+{% empty %}
+
+    <div class="card">
+        <p>No comments yet.</p>
+    </div>
+
+{% endfor %}
 
 {% endblock %}

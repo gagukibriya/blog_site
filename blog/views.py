@@ -1,5 +1,5 @@
 from django.shortcuts import render , redirect
-from blog.models import Post,Category
+from blog.models import Post,Category , Comment
 from django.db.models import Q
 from blog.forms import PostCreationForm
 from django.contrib.auth.decorators import login_required
@@ -65,10 +65,14 @@ def post_list_view(request):
 def post_detail_view(request,pk):
     try:
         post = Post.objects.get(id=pk)
+        comments = Comment.objects.filter(post__id=pk)
+        parent_comments = post.comments.filter(parent__isnull=True)
         return render(
             request=request,
             template_name='post_detail.html',
             context={
+                'comments': comments,
+                'parent_comments':parent_comments,
                 'post':post,
             }
         )
